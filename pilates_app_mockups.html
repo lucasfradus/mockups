@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pilates App · Mockups</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5EFE6;
+    --surface: #FBF7F0;
+    --surface-2: #FFFFFF;
+    --ink: #2B2420;
+    --ink-soft: #6B5D53;
+    --ink-mute: #A89B8F;
+    --line: #E8DDD0;
+    --clay: #C8785A;
+    --clay-soft: #E8B59B;
+    --sage: #8A9A7B;
+    --sand: #E6D5BC;
+    --cream: #F0E4D0;
+    --accent: #B8543C;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #EDE4D4;
+    color: var(--ink);
+    padding: 48px 24px 80px;
+    min-height: 100vh;
+  }
+  .page-title {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .page-sub {
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 15px;
+    margin-bottom: 48px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 340px));
+    gap: 48px 32px;
+    justify-content: center;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .phone-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .phone-label {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .phone {
+    width: 320px;
+    height: 680px;
+    background: var(--ink);
+    border-radius: 44px;
+    padding: 10px;
+    box-shadow: 0 30px 60px -20px rgba(43, 36, 32, 0.35), 0 10px 25px -10px rgba(43, 36, 32, 0.25);
+    position: relative;
+  }
+  .screen {
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    border-radius: 36px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .notch {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 26px;
+    background: var(--ink);
+    border-radius: 0 0 18px 18px;
+    z-index: 10;
+  }
+  .status-bar {
+    padding: 14px 24px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .status-bar .icons { display: flex; gap: 4px; align-items: center; }
+  .status-bar .icons svg { width: 12px; height: 12px; }
+
+  .content { flex: 1; overflow: hidden; padding: 8px 22px 0; }
+  .serif { font-family: 'Fraunces', serif; font-weight: 500; letter-spacing: -0.3px; }
+
+  /* ---------- Screen 1: Login / Onboarding ---------- */
+  .s1 .content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-bottom: 24px;
+  }
+  .s1-hero {
+    margin-top: 20px;
+    height: 280px;
+    border-radius: 28px;
+    background: linear-gradient(160deg, #E8B59B 0%, #C8785A 60%, #A55A40 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 24px;
+  }
+  .s1-hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -40px;
+    width: 180px; height: 180px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+  }
+  .s1-hero::after {
+    content: '';
+    position: absolute;
+    bottom: 40px; left: -30px;
+    width: 120px; height: 120px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+  }
+  .s1-logo {
+    font-family: 'Fraunces', serif;
+    color: #FBF7F0;
+    font-size: 14px;
+    letter-spacing: 3px;
+    position: relative;
+    z-index: 2;
+  }
+  .s1-title {
+    font-family: 'Fraunces', serif;
+    font-size: 30px;
+    line-height: 1.15;
+    margin-top: 28px;
+    color: var(--ink);
+  }
+  .s1-title em { font-style: italic; color: var(--clay); }
+  .s1-sub {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--surface);
+    border: none;
+    padding: 16px;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 500;
+    width: 100%;
+    font-family: inherit;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink-soft);
+    border: none;
+    padding: 12px;
+    font-size: 12px;
+    width: 100%;
+    margin-top: 6px;
+    font-family: inherit;
+  }
+  .s1-dots {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin: 14px 0;
+  }
+  .s1-dots span {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--line);
+  }
+  .s1-dots span.active { width: 20px; border-radius: 4px; background: var(--clay); }
+
+  /* ---------- Screen 2: Home / Dashboard ---------- */
+  .s2 .content { padding-top: 4px; }
+  .greeting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+  }
+  .greeting-text { font-size: 12px; color: var(--ink-soft); }
+  .greeting-name { font-family: 'Fraunces', serif; font-size: 22px; margin-top: 2px; }
+  .avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #E8B59B, #C8785A);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FBF7F0;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .next-card {
+    margin-top: 18px;
+    background: var(--ink);
+    border-radius: 22px;
+    padding: 18px;
+    color: var(--surface);
+    position: relative;
+    overflow: hidden;
+  }
+  .next-card::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200, 120, 90, 0.45), transparent 70%);
+  }
+  .next-tag {
+    font-size: 10px;
+    color: var(--clay-soft);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .next-title { font-family: 'Fraunces', serif; font-size: 20px; margin-top: 6px; }
+  .next-meta {
+    display: flex;
+    gap: 14px;
+    margin-top: 12px;
+    font-size: 11px;
+    color: rgba(251, 247, 240, 0.7);
+  }
+  .next-meta span { display: flex; align-items: center; gap: 4px; }
+  .next-cta {
+    margin-top: 14px;
+    background: var(--clay);
+    color: var(--surface);
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 11px;
+    display: inline-block;
+    position: relative;
+  }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 20px;
+    margin-bottom: 10px;
+  }
+  .section-head h3 { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 500; }
+  .section-head a { font-size: 11px; color: var(--clay); }
+  .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .quick {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px;
+  }
+  .quick-icon {
+    width: 30px; height: 30px;
+    border-radius: 9px;
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+  .quick-label { font-size: 11px; color: var(--ink-soft); }
+  .quick-val { font-family: 'Fraunces', serif; font-size: 16px; margin-top: 2px; }
+  .streak {
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 12px;
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .streak-icon { font-size: 20px; }
+  .streak-text { flex: 1; font-size: 11px; color: var(--ink-soft); }
+  .streak-text strong { display: block; font-family: 'Fraunces', serif; font-size: 14px; color: var(--ink); font-weight: 500; }
+
+  /* ---------- Screen 3: Agenda ---------- */
+  .s3 .top-bar { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+  .s3 .top-bar h2 { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500; }
+  .icon-btn {
+    width: 36px; height: 36px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .week-strip {
+    display: flex;
+    gap: 7px;
+    margin-top: 18px;
+    overflow: hidden;
+  }
+  .day {
+    flex: 1;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 4px;
+    text-align: center;
+  }
+  .day .dow { font-size: 9px; color: var(--ink-mute); text-transform: uppercase; letter-spacing: 1px; }
+  .day .dom { font-family: 'Fraunces', serif; font-size: 16px; margin-top: 4px; }
+  .day.active { background: var(--ink); border-color: var(--ink); }
+  .day.active .dow { color: var(--clay-soft); }
+  .day.active .dom { color: var(--surface); }
+  .class-list { margin-top: 20px; }
+  .class-list h3 { font-family: 'Fraunces', serif; font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; font-weight: 500; }
+  .class-card {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 14px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .class-time {
+    text-align: center;
+    padding-right: 12px;
+    border-right: 1px solid var(--line);
+    min-width: 50px;
+  }
+  .class-time .hr { font-family: 'Fraunces', serif; font-size: 16px; }
+  .class-time .pd { font-size: 9px; color: var(--ink-mute); text-transform: uppercase; }
+  .class-info { flex: 1; }
+  .class-name { font-family: 'Fraunces', serif; font-size: 14px; }
+  .class-meta { font-size: 10px; color: var(--ink-soft); margin-top: 3px; }
+  .slots {
+    font-size: 10px;
+    padding: 4px 9px;
+    border-radius: 8px;
+  }
+  .slots.ok { background: #E5EDDF; color: #4D6B3A; }
+  .slots.low { background: #FBE8DC; color: var(--accent); }
+  .slots.full { background: var(--line); color: var(--ink-mute); }
+
+  /* ---------- Screen 4: Pagos ---------- */
+  .s4 .top-bar { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+  .s4 .top-bar h2 { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500; }
+  .balance-card {
+    margin-top: 18px;
+    background: linear-gradient(155deg, #E8B59B 0%, #C8785A 100%);
+    border-radius: 22px;
+    padding: 22px;
+    color: #FBF7F0;
+    position: relative;
+    overflow: hidden;
+  }
+  .balance-card::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+  }
+  .bal-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.85; }
+  .bal-amount { font-family: 'Fraunces', serif; font-size: 34px; margin-top: 6px; }
+  .bal-status { font-size: 11px; margin-top: 4px; opacity: 0.85; }
+  .bal-btn {
+    margin-top: 16px;
+    background: rgba(43, 36, 32, 0.9);
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 12px;
+    display: inline-block;
+    position: relative;
+  }
+  .plan-row {
+    margin-top: 18px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .plan-row .lbl { font-size: 10px; color: var(--ink-mute); text-transform: uppercase; letter-spacing: 1px; }
+  .plan-row .val { font-family: 'Fraunces', serif; font-size: 14px; margin-top: 2px; }
+  .plan-row .renewal { font-size: 10px; color: var(--ink-soft); margin-top: 2px; }
+  .plan-row .tag {
+    background: #E5EDDF;
+    color: #4D6B3A;
+    font-size: 9px;
+    padding: 4px 8px;
+    border-radius: 8px;
+  }
+  .tx-list h3 { font-family: 'Fraunces', serif; font-size: 13px; color: var(--ink-soft); margin: 18px 0 10px; font-weight: 500; }
+  .tx {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .tx:last-child { border-bottom: none; }
+  .tx-ic {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+  }
+  .tx-info { flex: 1; }
+  .tx-title { font-size: 12px; font-weight: 500; }
+  .tx-date { font-size: 10px; color: var(--ink-mute); margin-top: 2px; }
+  .tx-amt { font-family: 'Fraunces', serif; font-size: 13px; }
+
+  /* ---------- Screen 5: Perfil / Progreso ---------- */
+  .s5 .profile-hero {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 0 10px;
+  }
+  .big-avatar {
+    width: 78px; height: 78px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #E8B59B, #C8785A);
+    display: flex; align-items: center; justify-content: center;
+    color: #FBF7F0;
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+  .profile-name { font-family: 'Fraunces', serif; font-size: 20px; }
+  .profile-tier { font-size: 11px; color: var(--clay); margin-top: 3px; letter-spacing: 0.5px; }
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .stat {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 6px;
+    text-align: center;
+  }
+  .stat-val { font-family: 'Fraunces', serif; font-size: 20px; }
+  .stat-lbl { font-size: 9px; color: var(--ink-mute); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 2px; }
+  .progress-card {
+    margin-top: 18px;
+    background: var(--cream);
+    border-radius: 18px;
+    padding: 16px;
+  }
+  .pc-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .pc-title { font-family: 'Fraunces', serif; font-size: 14px; }
+  .pc-value { font-family: 'Fraunces', serif; font-size: 14px; color: var(--clay); }
+  .bars { display: flex; gap: 6px; align-items: end; height: 54px; margin-top: 14px; }
+  .bars div {
+    flex: 1;
+    background: var(--clay);
+    border-radius: 4px 4px 0 0;
+    opacity: 0.85;
+  }
+  .bars-labels { display: flex; gap: 6px; margin-top: 6px; }
+  .bars-labels span { flex: 1; text-align: center; font-size: 9px; color: var(--ink-mute); }
+  .menu-list { margin-top: 16px; }
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+  }
+  .menu-item:last-child { border-bottom: none; }
+  .menu-item .ic {
+    width: 30px; height: 30px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+  }
+  .menu-item .txt { flex: 1; }
+  .menu-item .arrow { color: var(--ink-mute); font-size: 14px; }
+
+  /* ---------- Screen 6: Notificaciones ---------- */
+  .s6 .top-bar { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+  .s6 .top-bar h2 { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500; }
+  .s6 .top-bar .mark { font-size: 11px; color: var(--clay); }
+  .notif-group { margin-top: 16px; }
+  .notif-group h4 {
+    font-size: 10px;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .notif {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 13px;
+    margin-bottom: 9px;
+    display: flex;
+    gap: 11px;
+    position: relative;
+  }
+  .notif.unread {
+    background: #FBF1E6;
+    border-color: #F0DCC2;
+  }
+  .notif.unread::before {
+    content: '';
+    position: absolute;
+    top: 16px; left: -3px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--clay);
+  }
+  .notif-ic {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .notif-ic.sage { background: #E5EDDF; }
+  .notif-body { flex: 1; }
+  .notif-title { font-size: 12px; font-weight: 500; line-height: 1.3; }
+  .notif-desc { font-size: 10px; color: var(--ink-soft); margin-top: 3px; line-height: 1.4; }
+  .notif-time { font-size: 9px; color: var(--ink-mute); margin-top: 5px; }
+
+  /* ---------- Bottom tab bar ---------- */
+  .tab-bar {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: var(--surface-2);
+    border-top: 1px solid var(--line);
+    padding: 10px 22px 22px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+  }
+  .tab { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 9px; color: var(--ink-mute); }
+  .tab.active { color: var(--clay); }
+  .tab .ic { font-size: 16px; }
+  .home-indicator {
+    position: absolute;
+    bottom: 6px; left: 50%;
+    transform: translateX(-50%);
+    width: 110px; height: 4px;
+    background: var(--ink);
+    border-radius: 2px;
+    opacity: 0.4;
+  }
+</style>
+</head>
+<body>
+
+<h1 class="page-title">Serena · Mockups</h1>
+<p class="page-sub">App mobile para tu centro de pilates · Estética cálida wellness</p>
+
+<div class="grid">
+
+  <!-- ============ 1. LOGIN / ONBOARDING ============ -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="screen s1">
+        <div class="notch"></div>
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="icons"><span>●●●</span><span>◐</span></div>
+        </div>
+        <div class="content">
+          <div class="s1-hero">
+            <div class="s1-logo">SERENA</div>
+          </div>
+          <div>
+            <h1 class="s1-title">Tu práctica,<br><em>tu ritmo.</em></h1>
+            <p class="s1-sub">Reservá clases, seguí tu progreso y conectá con tu centro de pilates desde un solo lugar.</p>
+          </div>
+          <div>
+            <div class="s1-dots"><span></span><span class="active"></span><span></span></div>
+            <button class="btn-primary">Comenzar</button>
+            <button class="btn-ghost">Ya tengo cuenta</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label">Onboarding</div>
+  </div>
+
+  <!-- ============ 2. HOME / DASHBOARD ============ -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="screen s2">
+        <div class="notch"></div>
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="icons"><span>●●●</span><span>◐</span></div>
+        </div>
+        <div class="content">
+          <div class="greeting-row">
+            <div>
+              <div class="greeting-text">Buenos días</div>
+              <div class="greeting-name">Lucía ✿</div>
+            </div>
+            <div class="avatar">L</div>
+          </div>
+
+          <div class="next-card">
+            <div class="next-tag">PRÓXIMA CLASE</div>
+            <div class="next-title">Reformer Intermedio</div>
+            <div class="next-meta">
+              <span>◷ Hoy · 18:30</span>
+              <span>◉ Sala 2</span>
+            </div>
+            <div class="next-cta">Ver detalles →</div>
+          </div>
+
+          <div class="section-head">
+            <h3>Tu resumen</h3>
+            <a>Ver todo</a>
+          </div>
+          <div class="quick-grid">
+            <div class="quick">
+              <div class="quick-icon">◉</div>
+              <div class="quick-label">Clases del mes</div>
+              <div class="quick-val">8 / 12</div>
+            </div>
+            <div class="quick">
+              <div class="quick-icon">♡</div>
+              <div class="quick-label">Cuenta al día</div>
+              <div class="quick-val">$0</div>
+            </div>
+          </div>
+
+          <div class="streak">
+            <div class="streak-icon">✦</div>
+            <div class="streak-text">
+              <strong>3 semanas seguidas</strong>
+              ¡Seguí así, vas muy bien!
+            </div>
+          </div>
+        </div>
+        <div class="tab-bar">
+          <div class="tab active"><span class="ic">⌂</span><span>Inicio</span></div>
+          <div class="tab"><span class="ic">▦</span><span>Agenda</span></div>
+          <div class="tab"><span class="ic">◉</span><span>Pagos</span></div>
+          <div class="tab"><span class="ic">☺</span><span>Perfil</span></div>
+        </div>
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+    <div class="phone-label">Home</div>
+  </div>
+
+  <!-- ============ 3. AGENDA ============ -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="screen s3">
+        <div class="notch"></div>
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="icons"><span>●●●</span><span>◐</span></div>
+        </div>
+        <div class="content">
+          <div class="top-bar">
+            <h2>Agenda</h2>
+            <div class="icon-btn">⚲</div>
+          </div>
+          <div class="week-strip">
+            <div class="day"><div class="dow">Lun</div><div class="dom">14</div></div>
+            <div class="day"><div class="dow">Mar</div><div class="dom">15</div></div>
+            <div class="day active"><div class="dow">Mié</div><div class="dom">16</div></div>
+            <div class="day"><div class="dow">Jue</div><div class="dom">17</div></div>
+            <div class="day"><div class="dow">Vie</div><div class="dom">18</div></div>
+            <div class="day"><div class="dow">Sáb</div><div class="dom">19</div></div>
+          </div>
+
+          <div class="class-list">
+            <h3>Miércoles 16 de abril</h3>
+
+            <div class="class-card">
+              <div class="class-time"><div class="hr">09:00</div><div class="pd">AM</div></div>
+              <div class="class-info">
+                <div class="class-name">Mat Pilates</div>
+                <div class="class-meta">Sofía · 50 min · Todos los niveles</div>
+              </div>
+              <div class="slots ok">4 libres</div>
+            </div>
+
+            <div class="class-card">
+              <div class="class-time"><div class="hr">11:00</div><div class="pd">AM</div></div>
+              <div class="class-info">
+                <div class="class-name">Reformer Inicial</div>
+                <div class="class-meta">Clara · 50 min · Principiantes</div>
+              </div>
+              <div class="slots low">1 libre</div>
+            </div>
+
+            <div class="class-card">
+              <div class="class-time"><div class="hr">18:30</div><div class="pd">PM</div></div>
+              <div class="class-info">
+                <div class="class-name">Reformer Intermedio</div>
+                <div class="class-meta">Sofía · 50 min · Reservada</div>
+              </div>
+              <div class="slots ok">Reservada</div>
+            </div>
+
+            <div class="class-card">
+              <div class="class-time"><div class="hr">20:00</div><div class="pd">PM</div></div>
+              <div class="class-info">
+                <div class="class-name">Barre Fusion</div>
+                <div class="class-meta">Martina · 45 min · Avanzado</div>
+              </div>
+              <div class="slots full">Completo</div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-bar">
+          <div class="tab"><span class="ic">⌂</span><span>Inicio</span></div>
+          <div class="tab active"><span class="ic">▦</span><span>Agenda</span></div>
+          <div class="tab"><span class="ic">◉</span><span>Pagos</span></div>
+          <div class="tab"><span class="ic">☺</span><span>Perfil</span></div>
+        </div>
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+    <div class="phone-label">Agenda</div>
+  </div>
+
+  <!-- ============ 4. PAGOS ============ -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="screen s4">
+        <div class="notch"></div>
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="icons"><span>●●●</span><span>◐</span></div>
+        </div>
+        <div class="content">
+          <div class="top-bar">
+            <h2>Mi cuenta</h2>
+            <div class="icon-btn">⋯</div>
+          </div>
+
+          <div class="balance-card">
+            <div class="bal-label">SALDO ACTUAL</div>
+            <div class="bal-amount">$0,00</div>
+            <div class="bal-status">✓ Estás al día</div>
+            <div class="bal-btn">Ver comprobantes →</div>
+          </div>
+
+          <div class="plan-row">
+            <div>
+              <div class="lbl">TU PLAN</div>
+              <div class="val">8 clases mensuales</div>
+              <div class="renewal">Renueva el 1 de mayo</div>
+            </div>
+            <div class="tag">ACTIVO</div>
+          </div>
+
+          <div class="tx-list">
+            <h3>Movimientos recientes</h3>
+            <div class="tx">
+              <div class="tx-ic">↑</div>
+              <div class="tx-info">
+                <div class="tx-title">Pago plan mensual</div>
+                <div class="tx-date">1 de abril · Mercado Pago</div>
+              </div>
+              <div class="tx-amt">$24.000</div>
+            </div>
+            <div class="tx">
+              <div class="tx-ic">◉</div>
+              <div class="tx-info">
+                <div class="tx-title">Clase individual</div>
+                <div class="tx-date">28 de marzo</div>
+              </div>
+              <div class="tx-amt">$4.500</div>
+            </div>
+            <div class="tx">
+              <div class="tx-ic">↑</div>
+              <div class="tx-info">
+                <div class="tx-title">Pago plan mensual</div>
+                <div class="tx-date">1 de marzo · Mercado Pago</div>
+              </div>
+              <div class="tx-amt">$24.000</div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-bar">
+          <div class="tab"><span class="ic">⌂</span><span>Inicio</span></div>
+          <div class="tab"><span class="ic">▦</span><span>Agenda</span></div>
+          <div class="tab active"><span class="ic">◉</span><span>Pagos</span></div>
+          <div class="tab"><span class="ic">☺</span><span>Perfil</span></div>
+        </div>
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+    <div class="phone-label">Pagos y cuenta</div>
+  </div>
+
+  <!-- ============ 5. PERFIL / PROGRESO ============ -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="screen s5">
+        <div class="notch"></div>
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="icons"><span>●●●</span><span>◐</span></div>
+        </div>
+        <div class="content">
+          <div class="profile-hero">
+            <div class="big-avatar">L</div>
+            <div class="profile-name">Lucía Fernández</div>
+            <div class="profile-tier">✦ MIEMBRO DESDE 2024</div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat"><div class="stat-val">47</div><div class="stat-lbl">Clases</div></div>
+            <div class="stat"><div class="stat-val">12</div><div class="stat-lbl">Semanas</div></div>
+            <div class="stat"><div class="stat-val">3</div><div class="stat-lbl">Racha</div></div>
+          </div>
+
+          <div class="progress-card">
+            <div class="pc-head">
+              <div class="pc-title">Este mes</div>
+              <div class="pc-value">8 clases</div>
+            </div>
+            <div class="bars">
+              <div style="height: 30%"></div>
+              <div style="height: 55%"></div>
+              <div style="height: 40%"></div>
+              <div style="height: 75%"></div>
+              <div style="height: 90%; opacity: 1"></div>
+            </div>
+            <div class="bars-labels">
+              <span>Dic</span><span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span>
+            </div>
+          </div>
+
+          <div class="menu-list">
+            <div class="menu-item">
+              <div class="ic">☺</div>
+              <div class="txt">Datos personales</div>
+              <div class="arrow">›</div>
+            </div>
+            <div class="menu-item">
+              <div class="ic">⚙</div>
+              <div class="txt">Preferencias</div>
+              <div class="arrow">›</div>
+            </div>
+            <div class="menu-item">
+              <div class="ic">?</div>
+              <div class="txt">Ayuda y soporte</div>
+              <div class="arrow">›</div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-bar">
+          <div class="tab"><span class="ic">⌂</span><span>Inicio</span></div>
+          <div class="tab"><span class="ic">▦</span><span>Agenda</span></div>
+          <div class="tab"><span class="ic">◉</span><span>Pagos</span></div>
+          <div class="tab active"><span class="ic">☺</span><span>Perfil</span></div>
+        </div>
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+    <div class="phone-label">Perfil y progreso</div>
+  </div>
+
+  <!-- ============ 6. NOTIFICACIONES ============ -->
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="screen s6">
+        <div class="notch"></div>
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="icons"><span>●●●</span><span>◐</span></div>
+        </div>
+        <div class="content">
+          <div class="top-bar">
+            <h2>Novedades</h2>
+            <div class="mark">Marcar leídas</div>
+          </div>
+
+          <div class="notif-group">
+            <h4>HOY</h4>
+            <div class="notif unread">
+              <div class="notif-ic">◷</div>
+              <div class="notif-body">
+                <div class="notif-title">Tu clase empieza en 2 horas</div>
+                <div class="notif-desc">Reformer Intermedio con Sofía · Sala 2</div>
+                <div class="notif-time">Hace 15 min</div>
+              </div>
+            </div>
+            <div class="notif unread">
+              <div class="notif-ic sage">✓</div>
+              <div class="notif-body">
+                <div class="notif-title">Reserva confirmada</div>
+                <div class="notif-desc">Mat Pilates del viernes 18 a las 09:00</div>
+                <div class="notif-time">Hace 3 horas</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="notif-group">
+            <h4>ESTA SEMANA</h4>
+            <div class="notif">
+              <div class="notif-ic">✦</div>
+              <div class="notif-body">
+                <div class="notif-title">¡3 semanas seguidas!</div>
+                <div class="notif-desc">Tu constancia está dando resultados.</div>
+                <div class="notif-time">Ayer</div>
+              </div>
+            </div>
+            <div class="notif">
+              <div class="notif-ic">◉</div>
+              <div class="notif-body">
+                <div class="notif-title">Nueva clase disponible</div>
+                <div class="notif-desc">Barre Fusion los sábados a las 10:00</div>
+                <div class="notif-time">Hace 2 días</div>
+              </div>
+            </div>
+            <div class="notif">
+              <div class="notif-ic">↑</div>
+              <div class="notif-body">
+                <div class="notif-title">Pago recibido</div>
+                <div class="notif-desc">Tu plan mensual se renovó correctamente</div>
+                <div class="notif-time">Hace 3 días</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-bar">
+          <div class="tab"><span class="ic">⌂</span><span>Inicio</span></div>
+          <div class="tab"><span class="ic">▦</span><span>Agenda</span></div>
+          <div class="tab"><span class="ic">◉</span><span>Pagos</span></div>
+          <div class="tab"><span class="ic">☺</span><span>Perfil</span></div>
+        </div>
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+    <div class="phone-label">Notificaciones</div>
+  </div>
+
+</div>
+
+</body>
+</html>
